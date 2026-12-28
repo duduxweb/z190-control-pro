@@ -2,6 +2,23 @@
 
 Todas as mudancas relevantes deste projeto ficam registradas aqui.
 
+## [2.1.0] - 2026-12-28
+
+### Melhorado
+
+- Painel (`public/`) no layout D do Madruga Style 2.0.1: menu, busca (Ctrl K), Inicio, Monitor, Controle MIDI e Configuracoes, com temas dia, noite e automatico, em desktop e celular.
+- Monitor com as mesmas leituras da camera; o REC da barra segue ao vivo mesmo com as leituras pausadas.
+- Cadastro de varias cameras. Senha em branco mantem a atual e nunca aparece na tela.
+- Controle MIDI avisa o que ainda nao foi salvo e quando o servidor MIDI nao responde.
+
+### Corrigido
+
+- O painel de `public/` chamava rotas que o servidor 2.0.0 nao tem (`/api/camera/status`, `/api/config/test`) e mostrava sempre "Camera inacessivel".
+
+### Adicionado
+
+- Testes com os servidores reais e equipamento simulado (`npm test`).
+
 ## [2.0.0] - 2026-03-10
 
 ### Adicionado
