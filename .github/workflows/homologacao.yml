@@ -17,9 +17,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
+      # Repositorio publico; nao inicializar o gitlink legado sem .gitmodules.
+      # Testa somente o painel versionado em public/, sem credencial de escrita.
+      - name: Checkout do SHA exato sem submodulos
+        run: |
+          git init
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --depth=1 --no-recurse-submodules origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if git ls-files --stage camera-dashboard-control | grep -q '^160000 '; then
+            echo '::warning::camera-dashboard-control e gitlink legado sem origem homologada; este CI valida public/.'
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
