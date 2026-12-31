@@ -1,0 +1,121 @@
+/* Madruga Layout 2.0.0 — layout oficial (opção D: comando com blocos).
+   Carregar depois de madruga-ui.css e madruga-ops.css. Ativar com class="md-ui md-app" no body.
+   Guia: docs/MADRUGA_STYLE.md · exemplo vivo: showcase/layout.html. Não editar na cópia dos apps. */
+
+.md-app{--md-line:color-mix(in srgb,var(--madruga-text) 9%,transparent);--md-line-forte:color-mix(in srgb,var(--madruga-text) 18%,transparent);--md-side:color-mix(in srgb,var(--madruga-sidebar) 70%,var(--madruga-bg));--md-radius:12px;--md-radius-sm:8px;--md-gap:12px;--md-sidebar-w:232px;--md-bar-h:52px;font-size:13px;line-height:1.45}
+.md-app .md-shell{height:100dvh;min-height:0;grid-template-rows:minmax(0,1fr)}
+
+/* ---------- menu lateral: categorias sempre à vista, recolhíveis ---------- */
+.md-app .md-sidebar{background:var(--md-side);border-inline-end-color:var(--md-line);padding:12px 8px max(10px,env(safe-area-inset-bottom));gap:1px}
+.md-app .md-sidebar .md-nav-link{min-height:30px;padding:4px 8px;gap:9px;border-radius:6px;font-size:12.5px;line-height:1.35}
+.md-app .md-sidebar .md-nav-link[aria-current=page]{background:color-mix(in srgb,var(--madruga-accent) 13%,transparent);color:var(--madruga-accent);box-shadow:none;font-weight:600}
+.md-cat{margin-block-start:4px}
+.md-cat>summary{list-style:none;font-weight:600;cursor:pointer}
+.md-cat>summary::-webkit-details-marker{display:none}
+.md-cat>summary::after{content:"›";margin-inline-start:auto;color:var(--madruga-muted);transition:rotate .15s}
+.md-cat[open]>summary::after{rotate:90deg}
+.md-cat>ul{list-style:none;margin:0 0 0 16px;padding:0 0 0 8px;border-inline-start:1px solid var(--md-line)}
+.md-cat>ul .md-nav-link{color:var(--madruga-muted)}
+.md-cat:not([open]):has([aria-current=page])>summary{color:var(--madruga-accent)}
+.md-sidebar>.md-stamp{margin-block-start:auto;padding:10px 8px 0}
+@media(pointer:coarse){.md-app .md-sidebar .md-nav-link{min-height:44px}}
+
+/* ---------- barra superior com busca/comando ---------- */
+.md-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.md-appbar{display:flex;flex:none;align-items:center;gap:12px;min-height:var(--md-bar-h);padding:6px 20px;border-block-end:1px solid var(--md-line)}
+.md-crumbs{margin:0 auto 0 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--madruga-muted);font-size:12px}
+.md-command{display:flex;align-items:center;gap:8px;width:min(340px,40vw);min-height:34px;padding:0 10px;border:1px solid var(--md-line-forte);border-radius:8px;background:var(--madruga-surface);color:var(--madruga-muted);font:inherit;text-align:start;cursor:pointer}
+.md-command>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-command kbd{font:10px var(--md-mono);border:1px solid var(--md-line-forte);border-radius:4px;padding:0 5px}
+.md-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px 24px}
+.md-content>h1{margin:0 0 12px;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+
+/* ---------- blocos: grade de 12 colunas ---------- */
+.md-blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--md-gap);align-items:stretch}
+.md-block{grid-column:span 12;min-width:0;padding:12px 14px;border-radius:var(--md-radius);background:var(--madruga-surface)}
+.md-block[data-cols="3"]{grid-column:span 3}.md-block[data-cols="4"]{grid-column:span 4}.md-block[data-cols="5"]{grid-column:span 5}.md-block[data-cols="6"]{grid-column:span 6}.md-block[data-cols="7"]{grid-column:span 7}.md-block[data-cols="8"]{grid-column:span 8}
+.md-block[data-destaque]{box-shadow:inset 3px 0 0 var(--madruga-accent)}
+.md-block>header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:6px}
+.md-block>header h2{margin:0;font-size:12px;font-weight:600}
+.md-block>header>:not(h2){color:var(--madruga-muted);display:flex;gap:6px}
+.md-app .md-block .md-button{min-height:30px;padding:4px 12px;font-size:11.5px;border-radius:8px}
+.md-app .md-block .md-button-secondary{background:transparent;border-color:var(--md-line-forte)}
+@media(pointer:coarse){.md-app .md-block .md-button{min-height:44px}}
+
+/* ---------- lista de itens e sinal de estado (forma + cor + texto) ---------- */
+.md-list{list-style:none;margin:0;padding:0}
+.md-item{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-block-start:1px solid var(--md-line)}
+.md-item:first-child{border-block-start:0}
+.md-item>div{flex:1;min-width:0}
+.md-item b{display:block;font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.md-item small{display:block;font-size:11px;color:var(--madruga-muted);overflow-wrap:anywhere}
+.md-item>:last-child:not(div){flex:none;font-size:11.5px;color:var(--madruga-muted)}
+.md-item>a.md-button,.md-item>button.md-button{color:var(--madruga-on-accent)}
+.md-item>a.md-button-secondary,.md-item>button.md-button-secondary{color:var(--madruga-text)}
+.md-sign{--t:var(--madruga-muted);display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t);font-size:11px;font-weight:700;line-height:1}
+.md-sign::before{content:"○"}
+.md-sign[data-tom=ok]{--t:var(--madruga-ok)}.md-sign[data-tom=ok]::before{content:"✓"}
+.md-sign[data-tom=atencao]{--t:var(--madruga-warn)}.md-sign[data-tom=atencao]::before{content:"◔"}
+.md-sign[data-tom=erro]{--t:var(--madruga-danger)}.md-sign[data-tom=erro]::before{content:"✕"}
+
+/* ---------- números, colunas, medidor ---------- */
+.md-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin:0}
+.md-stat strong{display:block;font-size:26px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.md-stat span{font-size:11px;color:var(--madruga-muted)}
+.md-stat[data-grande] strong{font-size:48px}
+.md-columns{display:flex;align-items:flex-end;gap:5px;height:64px;margin:8px 0 0;padding:0;list-style:none}
+.md-columns>li{flex:1;height:calc(var(--v,0)*1%);min-height:2px;border-radius:3px;background:var(--madruga-accent)}
+.md-meter{height:6px;margin:8px 0;border-radius:9px;background:var(--madruga-bg);overflow:hidden}
+.md-meter>i{display:block;height:100%;width:calc(var(--v,0)*1%);background:var(--madruga-ok)}
+.md-meter[data-tom=atencao]>i{background:var(--madruga-warn)}.md-meter[data-tom=erro]>i{background:var(--madruga-danger)}
+
+/* ---------- ajustes e chave liga/desliga ---------- */
+.md-setting{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;min-height:44px;padding:6px 0;border-block-start:1px solid var(--md-line)}
+.md-setting:first-of-type{border-block-start:0}
+.md-switch{appearance:none;position:relative;flex:none;width:36px;height:20px;margin:0;border:1px solid var(--md-line-forte);border-radius:10px;background:var(--madruga-bg);cursor:pointer}
+.md-switch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--madruga-muted);transition:left .15s}
+.md-switch:checked{background:var(--madruga-accent)}
+.md-switch:checked::after{left:18px;background:var(--madruga-on-accent)}
+
+/* ---------- dia, noite e automático ---------- */
+.md-theme{display:inline-flex;gap:2px;margin:0;padding:3px;border:1px solid var(--md-line-forte);border-radius:99px;background:var(--madruga-bg)}
+.md-theme label{display:flex;align-items:center;justify-content:center;min-height:30px;padding:2px 12px;border-radius:99px;font-size:11.5px;font-weight:600;color:var(--madruga-muted);cursor:pointer}
+.md-theme input{position:absolute;opacity:0;pointer-events:none}
+.md-theme label:has(:checked){background:var(--madruga-accent);color:var(--madruga-on-accent)}
+.md-theme label:has(:focus-visible){outline:2px solid var(--madruga-accent);outline-offset:2px}
+@media(pointer:coarse){.md-theme label{min-height:44px}}
+.md-app .logo-dia{display:none}
+:root[data-theme=light] .md-app .logo-dia{display:inline}
+:root[data-theme=light] .md-app .logo-noite{display:none}
+@media(prefers-color-scheme:light){:root[data-theme=auto] .md-app .logo-dia{display:inline}:root[data-theme=auto] .md-app .logo-noite{display:none}}
+
+/* ---------- componentes já existentes passam a seguir o layout ---------- */
+.md-app .md-card{border:0;padding:12px 14px}
+.md-app .md-table{font-size:12px}
+.md-app .md-table th,.md-app .md-table td{padding:7px 8px;border-block-end-color:var(--md-line)}
+.md-app .md-table th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.md-app .md-table-wrap{border-color:var(--md-line)}
+.md-app .md-flow{padding:14px 4px;background:radial-gradient(var(--md-line-forte) 1px,transparent 1.3px) 0 0/18px 18px}
+.md-app .md-flow-node{background:var(--madruga-bg);border-color:var(--md-line);border-inline-start-width:1px;grid-auto-flow:row}
+.md-app .md-flow-node[data-tom=erro]{border:1px solid var(--madruga-danger)}
+.md-app .md-log{background:color-mix(in srgb,var(--madruga-bg) 65%,#000);border-color:var(--md-line)}
+:root[data-theme=light] .md-app .md-log{background:var(--madruga-bg)}
+@media(prefers-color-scheme:light){:root[data-theme=auto] .md-app .md-log{background:var(--madruga-bg)}}
+.md-log .md-log-erro{display:block;background:color-mix(in srgb,var(--madruga-danger) 14%,transparent);color:var(--madruga-danger)}
+
+/* ---------- celular: cabeçalho, blocos empilhados e barra de abas ---------- */
+.md-tabbar{display:none;flex:none;justify-content:space-around;gap:2px;padding:6px 6px max(8px,env(safe-area-inset-bottom));border-block-start:1px solid var(--md-line);background:var(--madruga-surface)}
+.md-tabbar>a,.md-tabbar>button{display:grid;justify-items:center;gap:2px;flex:1;min-width:0;min-height:44px;padding:4px 2px;border:0;border-radius:10px;background:none;color:var(--madruga-muted);font:inherit;font-size:10px;text-decoration:none;cursor:pointer}
+.md-tabbar [aria-current=page]{color:var(--madruga-accent)}
+@media(max-width:800px){
+  .md-app{font-size:13.5px}
+  .md-app .md-main{height:100dvh}
+  .md-appbar{padding:8px 12px max(8px,env(safe-area-inset-top))}
+  .md-crumbs{font-size:13px}
+  .md-command{width:44px;min-height:44px;justify-content:center;padding:0}
+  .md-command>span,.md-command kbd{display:none}
+  .md-content{padding:12px 12px 16px}
+  .md-blocks{display:flex;flex-direction:column;gap:10px}
+  .md-tabbar{display:flex}
+}
+@media(forced-colors:active){.md-columns>li,.md-meter>i,.md-switch::after{forced-color-adjust:none;background:CanvasText}.md-switch:checked{background:Highlight}}

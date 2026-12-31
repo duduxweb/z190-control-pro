@@ -9,7 +9,7 @@ Aplicação **Node.js + React** para controle e monitoramento de câmeras **Sony
 | Componente | Versão |
 |:---|:---|
 | Backend / API | `2.0.0` |
-| Dashboard Web | `1.0` (2026-03-10) |
+| Painel (`public/`) | `2.1.0` (Madruga Style 2.0.1, layout D) |
 
 ---
 
@@ -199,6 +199,9 @@ O sistema ficará disponível nos seguintes endereços:
 | Dashboard principal | `http://localhost:3000` |
 | Proxy Sony — Web Remote original | `http://localhost:3000/sony/rmt.html?cameraId=<id>` |
 | Página Beta | `http://localhost:3000/beta` |
+| Controle MIDI | `npm run midi` e `http://localhost:4545/savona-panel.html` |
+
+> O servidor mostra `camera-dashboard-control/dist` quando essa pasta existe. Sem ela, mostra o painel de `public/`.
 
 ### Frontend em modo de desenvolvimento (opcional)
 
@@ -227,11 +230,26 @@ z190-control-pro/
 ├── camera-api.js                 # Camada de abstração da API da câmera
 ├── config.example.json           # Modelo de configuração (copiar para config.json)
 ├── config.json                   # Configuração local — câmeras e presets (não versionado)
+├── public/                       # Painel: Início, Monitor, Controle MIDI e Configurações
+│   ├── app/                      # Telas do projeto
+│   └── vendor/madruga-style/     # Cópia do Madruga Style (não editar aqui)
+├── test/                         # Testes (npm test)
 ├── midi-mapping.json             # Mapeamento de controles MIDI
 ├── camera-dashboard-control/     # Frontend React (Vite + TypeScript)
 ├── docs-suport/                  # Dump dos arquivos originais da página Sony
 └── logs/                         # Logs gerados pela aplicação (não versionado)
 ```
+
+---
+
+## Testes
+
+```bash
+npx playwright install chromium   # uma vez; ou defina CHROMIUM_PATH
+npm test
+```
+
+Sobem os servidores reais numa pasta temporária, com câmeras e controladora simuladas. Nenhum equipamento é acionado. O painel carrega React e Babel de unpkg.com: precisa de internet.
 
 ---
 

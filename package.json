@@ -1,12 +1,13 @@
 {
   "name": "z190-control-madruga",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Controle remoto profissional para câmera Sony PXW-Z190 via rede local",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "midi": "node z190-midi-server.js",
     "cli": "node z190-multi.js",
+    "test": "node --test test/contrato.test.js test/telas.test.js test/visual.test.js",
     "update": "git pull origin main"
   },
   "dependencies": {

@@ -3,3 +3,6 @@ config.json
 .env
 *.log
 .DS_Store
+
+# Guia interno do Madruga Style: vem na cópia, mas este repositório é público.
+public/vendor/madruga-style/MADRUGA_STYLE.md
